@@ -1,0 +1,13 @@
+[Unit]
+Description=Set GNOME text scaling from the connected monitors
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/text-scale-by-monitor.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
